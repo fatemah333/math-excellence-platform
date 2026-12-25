@@ -7,7 +7,7 @@
 <title>منصة التميز في الرياضيات</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f8f5;color:#263b35;text-align:center}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f7f8fb;color:#263b35;text-align:center}
 header{background:linear-gradient(135deg,#145b50,#329887);color:#fff;padding:38px 15px}
 header .mark{font-size:40px}
 header h1{font-size:clamp(25px,5vw,34px);margin:12px 0}
@@ -16,16 +16,28 @@ main{max-width:900px;margin:26px auto;padding:0 16px}
 h2{color:#176b60}
 .intro{line-height:1.9}
 .grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0}
-.card,.panel{background:#fff;padding:23px;border-radius:18px;box-shadow:0 4px 15px #0001}
-.number{font-size:42px;color:#218879;font-weight:bold}
+.card,.panel{padding:23px;border-radius:18px;box-shadow:0 4px 15px #0001}
+.card{background:#fff}
+.number{font-size:42px;font-weight:bold}
 .card h3{margin:8px 0 14px}
 button{font:inherit;cursor:pointer;border:0}
-.btn{display:block;width:100%;background:#176b60;color:#fff;padding:13px;border-radius:10px}
-.btn:hover{background:#10564d}
-.panel{margin:20px 0;text-align:right}
+.btn{display:block;width:100%;color:#fff;padding:13px;border-radius:10px}
+.grade4{--accent:#d85b91;--soft:#fff0f6;--line:#f3c6d9;--deep:#a83268}
+.grade5{--accent:#36a9d6;--soft:#eaf8ff;--line:#b9e4f5;--deep:#16769f}
+.grade6{--accent:#8b69c9;--soft:#f3edff;--line:#d8c9f4;--deep:#6542a5}
+.grade4 .number,.grade5 .number,.grade6 .number{color:var(--accent)}
+.grade4 .btn,.grade5 .btn,.grade6 .btn{background:var(--accent)}
+.grade4 .btn:hover,.grade5 .btn:hover,.grade6 .btn:hover{filter:brightness(.9)}
+.panel{margin:20px 0;text-align:right;background:#fff;border:2px solid var(--line)}
+.panel.grade4{background:var(--soft);border-color:var(--line)}
+.panel.grade5{background:var(--soft);border-color:var(--line)}
+.panel.grade6{background:var(--soft);border-color:var(--line)}
 .panel[hidden]{display:none}
+.panel.grade4 h2{color:var(--deep)}
+.panel.grade5 h2{color:var(--deep)}
+.panel.grade6 h2{color:var(--deep)}
 .chapter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:15px}
-.chapter{background:#edf6f1;border:1px solid #d5e9df;border-radius:10px;padding:13px;color:#285b4f}
+.chapter{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--deep);font-weight:bold}
 .note{background:#e3f1eb;padding:18px;border-radius:15px;margin:25px 0;line-height:2}
 footer{padding:24px;color:#667}
 </style>
@@ -41,15 +53,15 @@ footer{padding:24px;color:#667}
 <h2>اختاري صفك الدراسي</h2>
 <p class="intro">أهلًا بكِ في منصة التدريب على الرياضيات. اختاري صفك لعرض فصول الكتاب.</p>
 <div class="grades">
-<section class="card">
+<section class="card grade4">
 <div class="number">٤</div><h3>الصف الرابع الابتدائي</h3>
 <button class="btn" type="button" onclick="showGrade(4)">عرض الفصول</button>
 </section>
-<section class="card">
+<section class="card grade5">
 <div class="number">٥</div><h3>الصف الخامس الابتدائي</h3>
 <button class="btn" type="button" onclick="showGrade(5)">عرض الفصول</button>
 </section>
-<section class="card">
+<section class="card grade6">
 <div class="number">٦</div><h3>الصف السادس الابتدائي</h3>
 <button class="btn" type="button" onclick="showGrade(6)">عرض الفصول</button>
 </section>
@@ -73,6 +85,8 @@ function showGrade(grade){
  const panel=document.getElementById('chapters');
  const title=document.getElementById('grade-title');
  const list=document.getElementById('chapter-list');
+ panel.classList.remove('grade4','grade5','grade6');
+ panel.classList.add('grade'+grade);
  title.textContent='فصول الصف '+({4:'الرابع',5:'الخامس',6:'السادس'}[grade])+' الابتدائي';
  list.replaceChildren();
  for(let i=1;i<=counts[grade];i++){
