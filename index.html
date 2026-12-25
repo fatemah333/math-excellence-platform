@@ -1,72 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b60">
 <title>منصة التميز في الرياضيات</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#f3f8f5;color:#263b35;text-align:center}
-header{background:linear-gradient(135deg,#145b50,#329887);color:white;padding:45px 15px}
-header h1{font-size:30px;margin:10px}
-header p{line-height:2}
-main{max-width:850px;margin:25px auto;padding:15px}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f8f5;color:#263b35;text-align:center}
+header{background:linear-gradient(135deg,#145b50,#329887);color:#fff;padding:38px 15px}
+header .mark{font-size:40px}
+header h1{font-size:clamp(25px,5vw,34px);margin:12px 0}
+header p{line-height:1.9;margin:6px}
+main{max-width:900px;margin:26px auto;padding:0 16px}
 h2{color:#176b60}
-.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;padding:25px;border-radius:18px;box-shadow:0 4px 15px #0001}
+.intro{line-height:1.9}
+.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0}
+.card,.panel{background:#fff;padding:23px;border-radius:18px;box-shadow:0 4px 15px #0001}
 .number{font-size:42px;color:#218879;font-weight:bold}
-.card h3{margin:8px}
-.btn{display:block;background:#176b60;color:white;text-decoration:none;padding:13px;border-radius:10px;margin-top:15px}
-.info{background:#e3f1eb;padding:20px;border-radius:15px;margin-top:25px;line-height:2}
-footer{padding:25px;color:#667}
+.card h3{margin:8px 0 14px}
+button{font:inherit;cursor:pointer;border:0}
+.btn{display:block;width:100%;background:#176b60;color:#fff;padding:13px;border-radius:10px}
+.btn:hover{background:#10564d}
+.panel{margin:20px 0;text-align:right}
+.panel[hidden]{display:none}
+.chapter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:15px}
+.chapter{background:#edf6f1;border:1px solid #d5e9df;border-radius:10px;padding:13px;color:#285b4f}
+.note{background:#e3f1eb;padding:18px;border-radius:15px;margin:25px 0;line-height:2}
+footer{padding:24px;color:#667}
 </style>
 </head>
 <body>
-
 <header>
-<div style="font-size:40px">📐 ✨</div>
+<div class="mark" aria-hidden="true">📐 ✨</div>
 <h1>منصة التميز في الرياضيات</h1>
-<p>نحو التفوق والإبداع في الرياضيات</p>
-<p>الاختبارات المركزية - الفصل الدراسي الأول 1448هـ</p>
+<p>تدرّبي اليوم… لتتميّزي غدًا</p>
+<p>الاستعداد للاختبارات المركزية · الفصل الدراسي الأول · 1448هـ</p>
 </header>
-
 <main>
 <h2>اختاري صفك الدراسي</h2>
-<p>أهلًا بكِ في منصة التدريب على اختبارات الرياضيات</p>
-
+<p class="intro">أهلًا بكِ في منصة التدريب على الرياضيات. اختاري صفك لعرض فصول الكتاب.</p>
 <div class="grades">
-
-<div class="card">
-<div class="number">٤</div>
-<h3>الصف الرابع الابتدائي</h3>
-<a class="btn" href="https://ahmdgbl19-cmd.github.io/math-exams-grade3/grade4-tests-1447/math/index.html">دخول الاختبارات</a>
+<section class="card">
+<div class="number">٤</div><h3>الصف الرابع الابتدائي</h3>
+<button class="btn" type="button" onclick="showGrade(4)">عرض الفصول</button>
+</section>
+<section class="card">
+<div class="number">٥</div><h3>الصف الخامس الابتدائي</h3>
+<button class="btn" type="button" onclick="showGrade(5)">عرض الفصول</button>
+</section>
+<section class="card">
+<div class="number">٦</div><h3>الصف السادس الابتدائي</h3>
+<button class="btn" type="button" onclick="showGrade(6)">عرض الفصول</button>
+</section>
 </div>
-
-<div class="card">
-<div class="number">٥</div>
-<h3>الصف الخامس الابتدائي</h3>
-<a class="btn" href="https://ahmdgbl19-cmd.github.io/math-exams-grade3/grade5-tests-1447/math/index.html">دخول الاختبارات</a>
-</div>
-
-<div class="card">
-<div class="number">٦</div>
-<h3>الصف السادس الابتدائي</h3>
-<a class="btn" href="https://ahmdgbl19-cmd.github.io/math-exams-grade3/grade6-tests-1447/math/index.html">دخول الاختبارات</a>
-</div>
-
-</div>
-
-<div class="info">
+<section id="chapters" class="panel" hidden aria-live="polite">
+<h2 id="grade-title">فصول الصف</h2>
+<p>اختاري الفصل الذي ترغبين بالتدرب عليه.</p>
+<div id="chapter-list" class="chapter-list"></div>
+<p id="availability" class="intro">يجري تجهيز نماذج التدريب ومراجعتها قبل إتاحتها للطالبات.</p>
+</section>
+<div class="note">
 <strong>المدرسة الابتدائية الأولى بحنيذ</strong><br>
 إعداد معلمة الرياضيات: فاطمة الحداد<br>
 مديرة المدرسة: منيره الجري
 </div>
 </main>
-
-<footer>
-منصة التميز في الرياضيات © 1447هـ
-</footer>
-
+<footer>منصة التميز في الرياضيات © 1448هـ</footer>
+<script>
+function showGrade(grade){
+ const counts={4:6,5:6,6:5};
+ const panel=document.getElementById('chapters');
+ const title=document.getElementById('grade-title');
+ const list=document.getElementById('chapter-list');
+ title.textContent='فصول الصف '+({4:'الرابع',5:'الخامس',6:'السادس'}[grade])+' الابتدائي';
+ list.replaceChildren();
+ for(let i=1;i<=counts[grade];i++){
+  const item=document.createElement('div');
+  item.className='chapter';
+  item.textContent='الفصل '+['الأول','الثاني','الثالث','الرابع','الخامس','السادس'][i-1];
+  list.appendChild(item);
+ }
+ panel.hidden=false;
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
 </body>
 </html>
