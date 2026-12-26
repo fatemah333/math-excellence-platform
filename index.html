@@ -252,4 +252,33 @@ const DATA4={"grade":4,"gradeTitle":"الصف الرابع الابتدائي","
 }
 function printCertificate(){window.print()}
 function nextStage(){stageIndex++;idx=stageIndex*stageSize;el('finish').classList.add('hidden');el('checkAnswer').classList.remove('hidden');el('prev').classList.remove('hidden');el('next').classList.remove('hidden');el('finish').querySelector('button').textContent='إعادة المحاولة';el('finish').querySelector('button').onclick=restart;render()}function restart(){startChapter(chapter)}
-</script></body></html>
+
+/* عرض الأرقام بالأرقام العربية في جميع عناصر الواجهة */
+(function(){
+  const arabicDigits = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+  function localizeDigits(root){
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    for(const node of nodes){
+      const parent = node.parentElement;
+      if(parent && /^(SCRIPT|STYLE|TEXTAREA)$/i.test(parent.tagName)) continue;
+      const value = node.nodeValue;
+      if(/[0-9]/.test(value)) node.nodeValue = value.replace(/[0-9]/g, d => arabicDigits[d]);
+    }
+  }
+  localizeDigits(document.body);
+  const observer = new MutationObserver(records => {
+    for(const record of records){
+      if(record.type === 'characterData') localizeDigits(record.target.parentElement || document.body);
+      for(const added of record.addedNodes){
+        if(added.nodeType === Node.TEXT_NODE){
+          if(/[0-9]/.test(added.nodeValue)) added.nodeValue = added.nodeValue.replace(/[0-9]/g, d => arabicDigits[d]);
+        } else if(added.nodeType === Node.ELEMENT_NODE && !/^(SCRIPT|STYLE|TEXTAREA)$/i.test(added.tagName)){
+          localizeDigits(added);
+        }
+      }
+    }
+  });
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+})();</script></body></html>
