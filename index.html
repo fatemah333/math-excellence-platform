@@ -22,7 +22,10 @@ const completionDb = firebase.firestore();
 const teacherEmail = 'ffattamm@gmail.com';
 function teacherSignIn(){
   const provider = new firebase.auth.GoogleAuthProvider();
-  completionAuth.signInWithRedirect(provider).catch(error=>{
+  el('teacherError').textContent='جارٍ فتح تسجيل الدخول بحساب Google...';
+  completionAuth.signInWithPopup(provider).then(result=>{
+    handleTeacherUser(result.user);
+  }).catch(error=>{
     el('teacherError').textContent='تعذر تسجيل الدخول: '+error.message;
   });
 }
