@@ -27,15 +27,23 @@ function teacherSignIn(){
   });
 }
 function teacherSignOut(){completionAuth.signOut().then(()=>{hide('teacherDashboard');hide('home',false);});}
-completionAuth.getRedirectResult().then(result=>{
-  if(result.user){
-    if((result.user.email||'').toLowerCase()!==teacherEmail){
-      el('teacherError').textContent='هذا الحساب غير مخوّل لعرض الإحصائيات.';
-      return completionAuth.signOut();
-    }
-    loadCompletionStats();
+function handleTeacherUser(user){
+  if(!user || !user.email) return;
+  if((user.email||'').toLowerCase()!==teacherEmail){
+    el('teacherError').textContent='هذا الحساب غير مخوّل لعرض الإحصائيات. استخدمي بريد المعلمة المعتمد.';
+    completionAuth.signOut();
+    return;
   }
-}).catch(error=>{el('teacherError').textContent='تعذر تسجيل الدخول: '+error.message;});
+  loadCompletionStats();
+}
+completionAuth.getRedirectResult().then(result=>{
+  if(result && result.user) handleTeacherUser(result.user);
+}).catch(error=>{
+  el('teacherError').textContent='تعذر إكمال تسجيل الدخول: '+error.message;
+});
+completionAuth.onAuthStateChanged(user=>{
+  if(user && user.email) handleTeacherUser(user);
+});
 function loadCompletionStats(){
   completionDb.collection('completions').get().then(snapshot=>{
     const counts={4:0,5:0,6:0};
