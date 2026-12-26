@@ -19,6 +19,67 @@
 #finish .result{background:linear-gradient(110deg,#fff6d9,#fff0f7);border:2px solid #f0d58a;border-radius:16px;padding:18px;line-height:1.9}
 #finish button{margin-top:12px}
 @media(max-width:520px){.stage-banner{padding:10px}.stage-name{font-size:17px}.question{font-size:18px}}
+
+/* تحديث شامل للواجهة: هوية تعليمية مرحة وواضحة لطالبات المرحلة الابتدائية */
+body{background:radial-gradient(circle at 8% 8%,#fff0f6 0,transparent 25%),radial-gradient(circle at 92% 18%,#e8f7ff 0,transparent 27%),linear-gradient(145deg,#fffaf0,#f4f8ff 55%,#f8f1ff);color:#28384b}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#6046a5 0%,#397fb4 52%,#299c91 100%);padding:34px 16px 38px;border-radius:0 0 34px 34px;box-shadow:0 10px 28px #344b7b26}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff13;pointer-events:none}
+header:before{width:230px;height:230px;top:-130px;right:-45px}
+header:after{width:180px;height:180px;bottom:-125px;left:8%}
+header .mark{position:relative;z-index:1;display:inline-grid;place-items:center;width:76px;height:76px;margin:auto;border-radius:24px;background:#ffffff24;border:1px solid #ffffff55;font-size:37px;box-shadow:0 8px 20px #17255420}
+header h1{position:relative;z-index:1;margin:13px 0 7px;font-weight:900;letter-spacing:-.5px;text-shadow:0 2px 8px #23365b25}
+header p{position:relative;z-index:1}
+header p:nth-of-type(1){font-size:17px;font-weight:700;color:#fff6d9}
+header p:nth-of-type(2){display:inline-block;margin-top:10px;padding:7px 13px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff18;font-size:13px}
+main{max-width:980px;margin:26px auto 34px;padding:0 16px}
+h2{color:#51418b;font-weight:900}
+#home>h2{font-size:25px;margin-bottom:6px}
+#home>.muted{margin-top:0}
+.grades{gap:17px;margin:24px 0}
+.card{position:relative;overflow:hidden;padding:24px 19px;border-radius:25px;box-shadow:0 8px 22px #27385812;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 13px 27px #2738581c}
+.card:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;top:-65px;left:-35px;background:#ffffff70}
+.grade4{--accent:#d65d91;--soft:#fff0f6;--line:#f4c8da;--deep:#a83268}
+.grade5{--accent:#299ac6;--soft:#eaf8ff;--line:#bce5f5;--deep:#176d91}
+.grade6{--accent:#8662c4;--soft:#f3edff;--line:#d9caf4;--deep:#62449a}
+.number{position:relative;display:grid;place-items:center;width:74px;height:74px;margin:0 auto 12px;border-radius:23px;background:#ffffffc9;font-size:39px;box-shadow:0 5px 14px #293b5812}
+.card h3{position:relative;font-size:18px;margin:9px 0 14px;color:var(--deep)}
+.btn{border-radius:14px;font-weight:800;box-shadow:0 4px 10px #243b5818;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#home>.chapter{display:block;max-width:330px;margin:22px auto 8px;padding:13px 18px;border-radius:14px;background:#fff;border:1px solid #ded8f2;color:#604b91;box-shadow:0 4px 14px #2738580c}
+.panel{border:1px solid #e5e4f1;border-radius:24px;box-shadow:0 9px 26px #27385812;padding:22px}
+.chapter-list{gap:12px}
+.chapter{border-radius:14px;padding:14px 11px;font-weight:800;transition:transform .15s,box-shadow .15s}
+.chapter:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 5px 12px #26384d12}
+.note{border:1px solid #e5e0f1;background:linear-gradient(110deg,#fff,#f2f8ff);border-radius:20px;box-shadow:0 5px 18px #26384d0b}
+footer{border-top:1px solid #e7e3f0;background:#ffffffa8;padding:24px}
+.stage-banner{background:linear-gradient(120deg,#fff5dc,#fff0f7 48%,#eef8ff);border:1px solid #eadcf5;border-radius:22px;padding:16px}
+.stage-track{height:13px;background:#e9e5f0}
+.stage-track span{background:linear-gradient(90deg,#f5c34d,#ee8ab8,#8c72d0)}
+.option{border-radius:15px;min-height:54px;line-height:1.7;transition:border-color .15s,background .15s}
+.option.selected{border-color:#428fc0;background:#edf8ff;box-shadow:0 0 0 2px #428fc018}
+.option.correct{border-color:#269568;background:#e9f8f0}
+.option.wrong{border-color:#d85b5b;background:#fff0f0}
+.explain{border-radius:16px}
+#finish .result{border-radius:20px}
+@media(max-width:600px){
+ header{padding:27px 13px 30px;border-radius:0 0 25px 25px}
+ header .mark{width:65px;height:65px;border-radius:20px;font-size:32px}
+ header h1{font-size:25px}
+ header p:nth-of-type(2){font-size:11px;line-height:1.7}
+ main{margin-top:20px;padding:0 12px}
+ #home>h2{font-size:22px}
+ .grades{grid-template-columns:1fr;gap:12px;margin:18px 0}
+ .card{padding:18px 16px;border-radius:21px}
+ .number{width:62px;height:62px;font-size:34px;border-radius:19px;margin-bottom:8px}
+ .card h3{margin:7px 0 10px}
+ .panel{padding:16px;border-radius:20px}
+ .chapter-list{grid-template-columns:1fr 1fr}
+ .chapter{font-size:14px;padding:12px 8px}
+ .question{font-size:18px}
+ .option{padding:12px}
+ .note{font-size:14px;padding:14px}
+}
 </style></head><body><header><div class="mark">📐 ✨</div><h1>منصة التميز في الرياضيات</h1><p>تدرّبي اليوم… لتتميّزي غدًا</p><p>الاستعداد للاختبارات المركزية · الفصل الدراسي الأول · 1448هـ</p></header><main><section id="home"><h2>اختاري صفك الدراسي</h2><p class="muted">تدريبات اختيار من متعدد مع تصحيح فوري وشرح للإجابة.</p><div class="grades"><div class="card grade4"><div class="number">٤</div><h3>الصف الرابع الابتدائي</h3><button class="btn" onclick="showGrade(4)">عرض الفصول</button></div><div class="card grade5"><div class="number">٥</div><h3>الصف الخامس الابتدائي</h3><button class="btn" onclick="showGrade(5)">عرض الفصول</button></div><div class="card grade6"><div class="number">٦</div><h3>الصف السادس الابتدائي</h3><button class="btn" onclick="showGrade(6)">عرض الفصول</button></div></div><button class="chapter" onclick="teacherSignIn()">دخول المعلمة – إحصائيات الإكمال</button><p id="teacherError" class="muted" style="color:#b33"></p></section><section id="teacherDashboard" class="panel hidden"><h2>إحصائيات إكمال التدريبات</h2><p class="muted">عدد المتصفحات التي أكملت تدريبًا واحدًا على الأقل لكل صف، دون أسماء أو درجات.</p><div id="completionStats" class="grades"></div><button class="chapter" onclick="teacherSignOut()">تسجيل الخروج</button></section><section id="student" class="panel hidden"><h2>بيانات الطالبة</h2><p class="muted" id="studentGrade"></p><label for="studentName">اكتبي اسمك للبدء</label><input id="studentName" type="text" maxlength="60" placeholder="اسم الطالبة" style="width:100%;padding:13px;border:1px solid #ccd5df;border-radius:10px;font:inherit;margin:10px 0"><button class="btn" onclick="continueToChapters()">ابدئي التدريب</button><p id="nameError" class="muted" style="color:#b33"></p><button class="chapter" onclick="goHome()">العودة لاختيار الصف</button></section><section id="chapters" class="panel hidden"><button class="chapter" onclick="goHome()">↩ العودة للصفوف</button><h2 id="gradeTitle"></h2><p class="muted">اختاري الفصل لبدء التدريب. الفصول المتاحة حاليًا موضحة أدناه.</p><div id="chapterList" class="chapter-list"></div></section><section id="quiz" class="panel hidden"><button class="chapter" onclick="backChapters()">↩ قائمة الفصول</button><div class="stage-banner"><div id="stageName" class="stage-name">🌈 رحلة التميز</div><div id="stageStars" class="stage-stars">☆ ☆ ☆ ☆ ☆</div><div class="stage-track"><span id="stageBar"></span></div><div class="quiz-head"><span id="quizTitle"></span><span id="progress"></span></div></div><div id="question" class="question"></div><div id="options" class="options"></div><div class="actions quiz-actions"><button id="checkAnswer" class="btn" onclick="checkCurrentAnswer()">تحقق من الإجابة</button><button id="next" class="btn" onclick="move(1)">التالي</button></div><div id="feedback" class="explain hidden"></div><div class="quiz-head" style="margin-top:12px"><span id="studentLabel"></span><span id="pointsLabel">النقاط: 0</span></div><div class="actions"><button id="prev" class="chapter" onclick="move(-1)">السابق</button></div><div id="finish" class="hidden"><div class="result" id="score"></div><p class="muted">راجعي الإجابات والتفسيرات، ويمكنك إعادة المحاولة.</p><button class="btn" onclick="restart()">إعادة المحاولة</button></div></section><div class="note"><strong>المدرسة الابتدائية الأولى بحنيذ</strong><br>إعداد معلمة الرياضيات: فاطمة الحداد<br>مديرة المدرسة: منيره الجري</div><p class="muted">نسخة تدريبية أولية؛ تُراجع النماذج قبل استخدامها كتقويم رسمي.</p></main><footer>منصة التميز في الرياضيات © 1448هـ</footer><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
 const firebaseConfig = {
   apiKey: "AIzaSyDf6lgFrt-N4PNrgMHn_bzHd0s-2gJYzQg",
